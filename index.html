@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nested Ordered List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #0f0f13;
+      --surface:   #18181f;
+      --border:    #2a2a36;
+      --accent:    #7c6af7;
+      --accent2:   #e06cff;
+      --text:      #e8e6f0;
+      --muted:     #7a7890;
+      --l1-color:  #7c6af7;
+      --l2-color:  #e06cff;
+      --l3-color:  #5ecfb1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before {
+      width: 400px; height: 400px;
+      background: rgba(124,106,247,0.15);
+      top: -100px; left: -100px;
+    }
+    body::after {
+      width: 350px; height: 350px;
+      background: rgba(224,108,255,0.1);
+      bottom: -80px; right: -80px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 52px;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5),
+                  0 0 0 1px rgba(124,106,247,0.08);
+      animation: fadeUp .5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(24px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(124,106,247,.1);
+      border: 1px solid rgba(124,106,247,.25);
+      border-radius: 100px;
+      padding: 4px 12px;
+      margin-bottom: 20px;
+    }
+    .badge span { font-size: 14px; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--text) 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin-bottom: 32px;
+      opacity: .4;
+    }
+
+    .legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    ol {
+      list-style: none;
+      counter-reset: list-counter;
+    }
+
+    .list-root > li {
+      counter-increment: list-counter;
+      position: relative;
+      margin-bottom: 6px;
+      animation: fadeUp .4s ease both;
+    }
+    .list-root > li:nth-child(1) { animation-delay: .1s; }
+    .list-root > li:nth-child(2) { animation-delay: .2s; }
+
+    .list-root > li > .item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(124,106,247,.06);
+      border: 1px solid rgba(124,106,247,.15);
+      cursor: default;
+      transition: background .2s, border-color .2s;
+    }
+    .list-root > li > .item-row:hover {
+      background: rgba(124,106,247,.12);
+      border-color: rgba(124,106,247,.35);
+    }
+
+    .num {
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .list-root > li > .item-row .num {
+      background: var(--l1-color);
+      color: #fff;
+    }
+    .item-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .list-l2 {
+      padding-left: 44px;
+      margin-top: 6px;
+      counter-reset: l2-counter;
+    }
+    .list-l2 > li {
+      counter-increment: l2-counter;
+      margin-bottom: 4px;
+    }
+    .list-l2 > li > .item-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(224,108,255,.05);
+      border: 1px solid rgba(224,108,255,.12);
+      transition: background .2s, border-color .2s;
+    }
+    .list-l2 > li > .item-row:hover {
+      background: rgba(224,108,255,.1);
+      border-color: rgba(224,108,255,.3);
+    }
+    .list-l2 > li > .item-row .num {
+      background: var(--l2-color);
+      color: #fff;
+      width: 24px; height: 24px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    .list-l2 .item-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #c9c4e0;
+    }
+
+    .list-l3 {
+      padding-left: 40px;
+      margin-top: 4px;
+      counter-reset: l3-counter;
+    }
+    .list-l3 > li {
+      counter-increment: l3-counter;
+      margin-bottom: 3px;
+    }
+    .list-l3 > li > .item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(94,207,177,.04);
+      border: 1px solid rgba(94,207,177,.1);
+      transition: background .2s, border-color .2s;
+    }
+    .list-l3 > li > .item-row:hover {
+      background: rgba(94,207,177,.09);
+      border-color: rgba(94,207,177,.28);
+    }
+    .list-l3 > li > .item-row .num {
+      background: var(--l3-color);
+      color: #0f0f13;
+      width: 20px; height: 20px;
+      font-size: 10px;
+      border-radius: 5px;
+    }
+    .list-l3 .item-label {
+      font-size: 13px;
+      font-weight: 400;
+      color: #a8a4c0;
+    }
+
+    .list-l2, .list-l3 { position: relative; }
+    .list-l2::before {
+      content: '';
+      position: absolute;
+      left: 22px; top: 0; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(224,108,255,.3), transparent);
+    }
+    .list-l3::before {
+      content: '';
+      position: absolute;
+      left: 22px; top: 0; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(94,207,177,.25), transparent);
+    }
+
+    .footer-note {
+      margin-top: 36px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.03);
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .footer-note strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="badge"><span>📋</span> HTML Concept</div>
+
+    <h1>Nested Ordered Lists</h1>
+    <p class="subtitle">
+      An ordered list (<code>&lt;ol&gt;</code>) can contain other lists inside each 
+      <code>&lt;li&gt;</code>, creating a multi-level hierarchy.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--l1-color)"></div>
+        Level 1 — Category
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--l2-color)"></div>
+        Level 2 — Sub-category
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--l3-color)"></div>
+        Level 3 — Item
+      </div>
+    </div>
+
+    <ol class="list-root">
+
+      <li>
+        <div class="item-row">
+          <div class="num">1</div>
+          <span class="item-label">Web Development</span>
+        </div>
+        <ol class="list-l2">
+          <li>
+            <div class="item-row">
+              <div class="num">1</div>
+              <span class="item-label">Frontend</span>
+            </div>
+            <ol class="list-l3">
+              <li><div class="item-row"><div class="num">1</div><span class="item-label">HTML</span></div></li>
+              <li><div class="item-row"><div class="num">2</div><span class="item-label">CSS</span></div></li>
+              <li><div class="item-row"><div class="num">3</div><span class="item-label">JavaScript</span></div></li>
+            </ol>
+          </li>
+          <li>
+            <div class="item-row">
+              <div class="num">2</div>
+              <span class="item-label">Backend</span>
+            </div>
+            <ol class="list-l3">
+              <li><div class="item-row"><div class="num">1</div><span class="item-label">Node.js</span></div></li>
+              <li><div class="item-row"><div class="num">2</div><span class="item-label">Python</span></div></li>
+              <li><div class="item-row"><div class="num">3</div><span class="item-label">PHP</span></div></li>
+            </ol>
+          </li>
+        </ol>
+      </li>
+
+      <li>
+        <div class="item-row">
+          <div class="num">2</div>
+          <span class="item-label">Data Science</span>
+        </div>
+        <ol class="list-l2">
+          <li><div class="item-row"><div class="num">1</div><span class="item-label">Data Analysis</span></div></li>
+          <li><div class="item-row"><div class="num">2</div><span class="item-label">Machine Learning</span></div></li>
+          <li><div class="item-row"><div class="num">3</div><span class="item-label">Deep Learning</span></div></li>
+        </ol>
+      </li>
+
+    </ol>
+
+    <div class="footer-note">
+      <strong>Key concept:</strong> A nested list is simply an 
+      <code>&lt;ol&gt;</code> placed <em>inside</em> an <code>&lt;li&gt;</code> 
+      element. Each nesting level adds one more layer of indentation and can have 
+      its own numbering style via the <code>list-style-type</code> CSS property.
+    </div>
+
+  </div>
+</body>
+</html>
